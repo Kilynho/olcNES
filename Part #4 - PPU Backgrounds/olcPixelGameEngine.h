@@ -2706,7 +2706,7 @@ namespace olc
 
 		if (structure == olc::DecalStructure::LIST)
 		{			
-			for (int tri = 0; tri < vPoints.size() / 3; tri++)
+			for (int tri = 0; tri < (int)(vPoints.size() / 3); tri++)
 			{
 				std::vector<olc::vf2d> vP = { vPoints[tri * 3 + 0], vPoints[tri * 3 + 1], vPoints[tri * 3 + 2] };
 				std::vector<olc::vf2d> vT = { vTex[tri * 3 + 0], vTex[tri * 3 + 1], vTex[tri * 3 + 2] };
@@ -2718,7 +2718,7 @@ namespace olc
 
 		if (structure == olc::DecalStructure::STRIP)
 		{
-			for (int tri = 2; tri < vPoints.size(); tri++)
+			for (int tri = 2; tri < (int)vPoints.size(); tri++)
 			{
 				std::vector<olc::vf2d> vP = { vPoints[tri - 2], vPoints[tri-1], vPoints[tri] };
 				std::vector<olc::vf2d> vT = { vTex[tri - 2], vTex[tri - 1], vTex[tri] };
@@ -2730,7 +2730,7 @@ namespace olc
 
 		if (structure == olc::DecalStructure::FAN)
 		{
-			for (int tri = 2; tri < vPoints.size(); tri++)
+			for (int tri = 2; tri < (int)vPoints.size(); tri++)
 			{
 				std::vector<olc::vf2d> vP = { vPoints[0], vPoints[tri - 1], vPoints[tri] };
 				std::vector<olc::vf2d> vT = { vTex[0], vTex[tri - 1], vTex[tri] };
@@ -2984,6 +2984,7 @@ namespace olc
 
 	void PixelGameEngine::DrawPolygonDecal(olc::Decal* decal, const std::vector<olc::vf2d>& pos, const std::vector<float>& depth, const std::vector<olc::vf2d>& uv, const olc::Pixel tint)
 	{
+		(void)depth;
 		DecalInstance di;
 		di.decal = decal;
 		di.points = uint32_t(pos.size());
@@ -3507,7 +3508,7 @@ namespace olc
 		vConsoleSize = (vViewSize / olc::vi2d(8, 16)) - olc::vi2d(2, 4);
 
 		// If console has changed size, simply reset it
-		if (vConsoleSize.y != sConsoleLines.size())
+		if ((int)vConsoleSize.y != (int)sConsoleLines.size())
 		{
 			vConsoleCursor = { 0,0 };
 			sConsoleLines.clear();
@@ -3530,7 +3531,7 @@ namespace olc
 			if (vConsoleCursor.y >= vConsoleSize.y)
 			{
 				vConsoleCursor.y = vConsoleSize.y - 1;
-				for (size_t i = 1; i < vConsoleSize.y; i++)
+				for (int i = 1; i < (int)vConsoleSize.y; i++)
 					sConsoleLines[i - 1] = sConsoleLines[i];
 				sConsoleLines[vConsoleCursor.y].clear();
 			}
@@ -3608,7 +3609,7 @@ namespace olc
 			sTextEntryString.erase(nTextEntryCursor-1, 1);
 			nTextEntryCursor = std::max(0, nTextEntryCursor - 1);
 		}
-		if (GetKey(olc::Key::DEL).bPressed && nTextEntryCursor < sTextEntryString.size())
+		if (GetKey(olc::Key::DEL).bPressed && nTextEntryCursor < (int32_t)sTextEntryString.size())
 			sTextEntryString.erase(nTextEntryCursor, 1);	
 
 		if (GetKey(olc::Key::UP).bPressed)
@@ -4038,8 +4039,8 @@ namespace olc
 	PGEX::PGEX(bool bHook) { if(bHook) pge->pgex_Register(this); }
 	void PGEX::OnBeforeUserCreate() {}
 	void PGEX::OnAfterUserCreate()	{}
-	bool PGEX::OnBeforeUserUpdate(float& fElapsedTime) { return false; }
-	void PGEX::OnAfterUserUpdate(float fElapsedTime) {}
+	bool PGEX::OnBeforeUserUpdate(float& fElapsedTime) { (void)fElapsedTime; return false; }
+	void PGEX::OnAfterUserUpdate(float fElapsedTime) { (void)fElapsedTime; }
 
 	// Need a couple of statics as these are singleton instances
 	// read from multiple locations
@@ -4151,6 +4152,7 @@ namespace olc
 
 		olc::rcode SaveImageResource(olc::Sprite* spr, const std::string& sImageFile) override
 		{
+			(void)spr; (void)sImageFile;
 			return olc::rcode::OK;
 		}
 	};
@@ -4246,6 +4248,7 @@ namespace olc
 
 		olc::rcode CreateDevice(std::vector<void*> params, bool bFullScreen, bool bVSYNC) override
 		{
+			(void)bFullScreen;
 #if defined(OLC_PLATFORM_WINAPI)
 			// Create Device Context
 			glDeviceContext = GetDC((HWND)(params[0]));
@@ -4529,6 +4532,7 @@ namespace olc
 
 		void ReadTexture(uint32_t id, olc::Sprite* spr) override
 		{
+			(void)id;
 			glReadPixels(0, 0, spr->width, spr->height, GL_RGBA, GL_UNSIGNED_BYTE, spr->GetData());
 		}
 
@@ -4733,6 +4737,7 @@ namespace olc
 
 		olc::rcode CreateDevice(std::vector<void*> params, bool bFullScreen, bool bVSYNC) override
 		{
+			(void)bFullScreen;
 			// Create OpenGL Context
 #if defined(OLC_PLATFORM_WINAPI)
 			// Create Device Context
@@ -5069,6 +5074,7 @@ namespace olc
 
 		void ReadTexture(uint32_t id, olc::Sprite* spr) override
 		{
+			(void)id;
 			glReadPixels(0, 0, spr->width, spr->height, GL_RGBA, GL_UNSIGNED_BYTE, spr->GetData());
 		}
 
@@ -5211,6 +5217,7 @@ namespace olc
 
 		olc::rcode SaveImageResource(olc::Sprite* spr, const std::string& sImageFile) override
 		{
+			(void)spr; (void)sImageFile;
 			return olc::rcode::OK;
 		}
 	};
@@ -5335,6 +5342,7 @@ namespace olc
 
 		olc::rcode SaveImageResource(olc::Sprite* spr, const std::string& sImageFile) override
 		{
+			(void)spr; (void)sImageFile;
 			return olc::rcode::OK;
 		}
 	};

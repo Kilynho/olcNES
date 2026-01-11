@@ -51,12 +51,13 @@
 
 	Author
 	~~~~~~
-	David Barr, aka javidx9, ©OneLoneCoder 2019
+	David Barr, aka javidx9, ï¿½OneLoneCoder 2019
 */
 #include "Mapper_000.h"
 
 Mapper_000::Mapper_000(uint8_t prgBanks, uint8_t chrBanks) : Mapper(prgBanks, chrBanks)
 {
+	reset();
 }
 
 
@@ -71,6 +72,7 @@ void Mapper_000::reset()
 
 bool Mapper_000::cpuMapRead(uint16_t addr, uint32_t &mapped_addr, uint8_t &data)
 {
+	(void)data;
 	// if PRGROM is 16KB
 	//     CPU Address Bus          PRG ROM
 	//     0x8000 -> 0xBFFF: Map    0x0000 -> 0x3FFF
@@ -78,7 +80,7 @@ bool Mapper_000::cpuMapRead(uint16_t addr, uint32_t &mapped_addr, uint8_t &data)
 	// if PRGROM is 32KB
 	//     CPU Address Bus          PRG ROM
 	//     0x8000 -> 0xFFFF: Map    0x0000 -> 0x7FFF	
-	if (addr >= 0x8000 && addr <= 0xFFFF)
+	if (addr >= 0x8000)
 	{
 		mapped_addr = addr & (nPRGBanks > 1 ? 0x7FFF : 0x3FFF);
 		return true;
@@ -89,7 +91,8 @@ bool Mapper_000::cpuMapRead(uint16_t addr, uint32_t &mapped_addr, uint8_t &data)
 
 bool Mapper_000::cpuMapWrite(uint16_t addr, uint32_t &mapped_addr, uint8_t data)
 {
-	if (addr >= 0x8000 && addr <= 0xFFFF)
+	(void)data;
+	if (addr >= 0x8000)
 	{
 		mapped_addr = addr & (nPRGBanks > 1 ? 0x7FFF : 0x3FFF);
 		return true;
@@ -103,7 +106,7 @@ bool Mapper_000::ppuMapRead(uint16_t addr, uint32_t &mapped_addr)
 	// There is no mapping required for PPU
 	// PPU Address Bus          CHR ROM
 	// 0x0000 -> 0x1FFF: Map    0x0000 -> 0x1FFF
-	if (addr >= 0x0000 && addr <= 0x1FFF)
+	if (addr <= 0x1FFF)
 	{
 		mapped_addr = addr;
 		return true;
@@ -114,7 +117,7 @@ bool Mapper_000::ppuMapRead(uint16_t addr, uint32_t &mapped_addr)
 
 bool Mapper_000::ppuMapWrite(uint16_t addr, uint32_t &mapped_addr)
 {
-	if (addr >= 0x0000 && addr <= 0x1FFF)
+	if (addr <= 0x1FFF)
 	{
 		if (nCHRBanks == 0)
 		{

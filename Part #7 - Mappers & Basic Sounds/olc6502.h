@@ -68,7 +68,7 @@
 
 	Author
 	~~~~~~
-	David Barr, aka javidx9, ©OneLoneCoder 2019
+	David Barr, aka javidx9, ï¿½OneLoneCoder 2019
 */
 
 #pragma once
@@ -84,6 +84,7 @@
 // then just remove the function.
 #include <string>
 #include <map>
+#include <cstdint>
 
 // Emulation Behaviour Logging ======================================
 // Uncomment this to create a logfile entry for each clock tick of 

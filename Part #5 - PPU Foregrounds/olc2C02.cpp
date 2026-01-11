@@ -51,7 +51,7 @@
 
 	Author
 	~~~~~~
-	David Barr, aka javidx9, ©OneLoneCoder 2019
+	David Barr, aka javidx9, ï¿½OneLoneCoder 2019
 */
 
 #include "olc2C02.h"
@@ -440,6 +440,7 @@ void olc2C02::cpuWrite(uint16_t addr, uint8_t data)
 
 uint8_t olc2C02::ppuRead(uint16_t addr, bool rdonly)
 {
+	(void)rdonly;
 	uint8_t data = 0x00;
 	addr &= 0x3FFF;
 
@@ -447,7 +448,7 @@ uint8_t olc2C02::ppuRead(uint16_t addr, bool rdonly)
 	{
 
 	}
-	else if (addr >= 0x0000 && addr <= 0x1FFF)
+	else if (addr <= 0x1FFF)
 	{
 		// If the cartridge cant map the address, have
 		// a physical location ready here
@@ -460,7 +461,7 @@ uint8_t olc2C02::ppuRead(uint16_t addr, bool rdonly)
 		if (cart->mirror == Cartridge::MIRROR::VERTICAL)
 		{
 			// Vertical
-			if (addr >= 0x0000 && addr <= 0x03FF)
+			if (addr <= 0x03FF)
 				data = tblName[0][addr & 0x03FF];
 			if (addr >= 0x0400 && addr <= 0x07FF)
 				data = tblName[1][addr & 0x03FF];
@@ -472,7 +473,7 @@ uint8_t olc2C02::ppuRead(uint16_t addr, bool rdonly)
 		else if (cart->mirror == Cartridge::MIRROR::HORIZONTAL)
 		{
 			// Horizontal
-			if (addr >= 0x0000 && addr <= 0x03FF)
+			if (addr <= 0x03FF)
 				data = tblName[0][addr & 0x03FF];
 			if (addr >= 0x0400 && addr <= 0x07FF)
 				data = tblName[0][addr & 0x03FF];
@@ -503,7 +504,7 @@ void olc2C02::ppuWrite(uint16_t addr, uint8_t data)
 	{
 
 	}
-	else if (addr >= 0x0000 && addr <= 0x1FFF)
+	else if (addr <= 0x1FFF)
 	{
 		tblPattern[(addr & 0x1000) >> 12][addr & 0x0FFF] = data;
 	}
@@ -513,7 +514,7 @@ void olc2C02::ppuWrite(uint16_t addr, uint8_t data)
 		if (cart->mirror == Cartridge::MIRROR::VERTICAL)
 		{
 			// Vertical
-			if (addr >= 0x0000 && addr <= 0x03FF)
+			if (addr <= 0x03FF)
 				tblName[0][addr & 0x03FF] = data;
 			if (addr >= 0x0400 && addr <= 0x07FF)
 				tblName[1][addr & 0x03FF] = data;
@@ -525,7 +526,7 @@ void olc2C02::ppuWrite(uint16_t addr, uint8_t data)
 		else if (cart->mirror == Cartridge::MIRROR::HORIZONTAL)
 		{
 			// Horizontal
-			if (addr >= 0x0000 && addr <= 0x03FF)
+			if (addr <= 0x03FF)
 				tblName[0][addr & 0x03FF] = data;
 			if (addr >= 0x0400 && addr <= 0x07FF)
 				tblName[0][addr & 0x03FF] = data;
@@ -1144,7 +1145,7 @@ void olc2C02::clock()
 							sprite_pattern_addr_lo = 
 							  ( (spriteScanline[i].id & 0x01)      << 12)    // Which Pattern Table? 0KB or 4KB offset
 							| (((spriteScanline[i].id & 0xFE) + 1) << 4 )    // Which Cell? Tile ID * 16 (16 bytes per tile)
-							| (7 - (scanline - spriteScanline[i].y) & 0x07); // Which Row in cell? (0->7)
+							| ((7 - (scanline - spriteScanline[i].y)) & 0x07); // Which Row in cell? (0->7)
 						}
 						else
 						{
@@ -1152,7 +1153,7 @@ void olc2C02::clock()
 							sprite_pattern_addr_lo = 
 							  ((spriteScanline[i].id & 0x01)       << 12)    // Which Pattern Table? 0KB or 4KB offset
 							| ((spriteScanline[i].id & 0xFE)       << 4 )    // Which Cell? Tile ID * 16 (16 bytes per tile)
-							| (7 - (scanline - spriteScanline[i].y) & 0x07); // Which Row in cell? (0->7)
+							| ((7 - (scanline - spriteScanline[i].y)) & 0x07); // Which Row in cell? (0->7)
 						}
 					}
 				}

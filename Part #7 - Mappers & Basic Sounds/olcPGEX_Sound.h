@@ -64,7 +64,7 @@
 
 	Author
 	~~~~~~
-	David Barr, aka javidx9, ©OneLoneCoder 2019
+	David Barr, aka javidx9, ï¿½OneLoneCoder 2019
 */
 
 
@@ -522,7 +522,6 @@ namespace olc
 		// Goofy hack to get maximum integer for a type at run-time
 		short nMaxSample = (short)pow(2, (sizeof(short) * 8) - 1) - 1;
 		float fMaxSample = (float)nMaxSample;
-		short nPreviousSample = 0;
 
 		auto tp1 = std::chrono::system_clock::now();
 		auto tp2 = std::chrono::system_clock::now();
@@ -569,7 +568,6 @@ namespace olc
 				{
 					nNewSample = (short)(clip(GetMixerOutput(c, m_fGlobalTime + fTimeStep * (float)n, fTimeStep), 1.0) * fMaxSample);
 					m_pBlockMemory[nCurrentBlock + n + c] = nNewSample;
-					nPreviousSample = nNewSample;
 				}				
 			}
 
@@ -677,7 +675,6 @@ namespace olc
 		// Goofy hack to get maximum integer for a type at run-time
 		short nMaxSample = (short)pow(2, (sizeof(short) * 8) - 1) - 1;
 		float fMaxSample = (float)nMaxSample;
-		short nPreviousSample = 0;
 
 		while (m_bAudioThreadActive)
 		{
@@ -696,9 +693,10 @@ namespace olc
 				// User Process
 				for (unsigned int c = 0; c < m_nChannels; c++)
 				{
-					nNewSample = (short)(GetMixerOutput(c, m_fGlobalTime + fTimeStep * (float)n, fTimeStep), 1.0) * fMaxSample;
+					float fMixerOutput = GetMixerOutput(c, m_fGlobalTime + fTimeStep * (float)n, fTimeStep);
+					float fClipped = clip(fMixerOutput, 1.0f);
+					nNewSample = (short)(fClipped * fMaxSample);
 					m_pBlockMemory[n + c] = nNewSample;
-					nPreviousSample = nNewSample;
 				}		
 			}
 
@@ -805,7 +803,6 @@ namespace olc
 		// Goofy hack to get maximum integer for a type at run-time
 		short nMaxSample = (short)pow(2, (sizeof(short) * 8) - 1) - 1;
 		float fMaxSample = (float)nMaxSample;
-		short nPreviousSample = 0;
 
 		std::vector<ALuint> vProcessed;
 
@@ -840,7 +837,6 @@ namespace olc
 				{
 					nNewSample = (short)(clip(GetMixerOutput(c, m_fGlobalTime, fTimeStep), 1.0) * fMaxSample);
 					m_pBlockMemory[n + c] = nNewSample;
-					nPreviousSample = nNewSample;
 				}
 
 				m_fGlobalTime = m_fGlobalTime + fTimeStep;

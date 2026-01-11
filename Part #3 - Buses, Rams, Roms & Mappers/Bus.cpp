@@ -51,7 +51,7 @@
 
 	Author
 	~~~~~~
-	David Barr, aka javidx9, ©OneLoneCoder 2019
+	David Barr, aka javidx9, ï¿½OneLoneCoder 2019
 */
 
 #include "Bus.h"
@@ -80,7 +80,7 @@ void Bus::cpuWrite(uint16_t addr, uint8_t data)
 		// but I figured it might be quite a flexible way of adding
 		// "custom" hardware to the NES in the future!
 	}
-	else if (addr >= 0x0000 && addr <= 0x1FFF)
+	else if (addr <= 0x1FFF)
 	{
 		// System RAM Address Range. The range covers 8KB, though
 		// there is only 2KB available. That 2KB is "mirrored"
@@ -106,7 +106,7 @@ uint8_t Bus::cpuRead(uint16_t addr, bool bReadOnly)
 	{
 		// Cartridge Address Range
 	}
-	else if (addr >= 0x0000 && addr <= 0x1FFF)
+	else if (addr <= 0x1FFF)
 	{
 		// System RAM Address Range, mirrored every 2048
 		data = cpuRam[addr & 0x07FF];

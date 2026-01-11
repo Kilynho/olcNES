@@ -3,8 +3,9 @@
 #include <string>
 #include <fstream>
 #include <vector>
+#include <memory>
 
-
+#include "Mapper.h"
 #include "Mapper_000.h"
 
 class Cartridge

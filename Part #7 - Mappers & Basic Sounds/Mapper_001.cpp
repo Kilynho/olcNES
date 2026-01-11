@@ -92,7 +92,7 @@ bool Mapper_001::cpuMapRead(uint16_t addr, uint32_t &mapped_addr, uint8_t &data)
 				return true;
 			}
 
-			if (addr >= 0xC000 && addr <= 0xFFFF)
+			if (addr >= 0xC000)
 			{
 				mapped_addr = nPRGBankSelect16Hi * 0x4000 + (addr & 0x3FFF);
 				return true;
@@ -239,7 +239,7 @@ bool Mapper_001::ppuMapRead(uint16_t addr, uint32_t &mapped_addr)
 			if (nControlRegister & 0b10000)
 			{
 				// 4K CHR Bank Mode
-				if (addr >= 0x0000 && addr <= 0x0FFF)
+				if (addr && addr <= 0x0FFF)
 				{
 					mapped_addr = nCHRBankSelect4Lo * 0x1000 + (addr & 0x0FFF);
 					return true;

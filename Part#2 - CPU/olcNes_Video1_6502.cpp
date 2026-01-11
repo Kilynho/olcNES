@@ -68,7 +68,7 @@
 
 	Author
 	~~~~~~
-	David Barr, aka javidx9, ©OneLoneCoder 2019
+	David Barr, aka javidx9, ï¿½OneLoneCoder 2019
 */
 
 #include <iostream>
@@ -214,6 +214,7 @@ public:
 
 	bool OnUserUpdate(float fElapsedTime)
 	{
+		(void)fElapsedTime; // ParÃ¡metro no usado actualmente
 		Clear(olc::DARK_BLUE);
 
 

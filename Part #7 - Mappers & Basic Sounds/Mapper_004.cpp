@@ -51,7 +51,7 @@
 
 	Author
 	~~~~~~
-	David Barr, aka javidx9, ©OneLoneCoder 2019
+	David Barr, aka javidx9, ï¿½OneLoneCoder 2019
 */
 
 #include "Mapper_004.h"
@@ -99,7 +99,7 @@ bool Mapper_004::cpuMapRead(uint16_t addr, uint32_t &mapped_addr, uint8_t &data)
 		return true;
 	}
 
-	if (addr >= 0xE000 && addr <= 0xFFFF)
+	if (addr >= 0xE000)
 	{
 		mapped_addr = pPRGBank[3] + (addr & 0x1FFF);
 		return true;
@@ -210,7 +210,7 @@ bool Mapper_004::cpuMapWrite(uint16_t addr, uint32_t &mapped_addr, uint8_t data)
 		return false;
 	}
 
-	if (addr >= 0xE000 && addr <= 0xFFFF)
+	if (addr >= 0xE000)
 	{
 		if (!(addr & 0x0001))
 		{
@@ -231,7 +231,7 @@ bool Mapper_004::cpuMapWrite(uint16_t addr, uint32_t &mapped_addr, uint8_t data)
 
 bool Mapper_004::ppuMapRead(uint16_t addr, uint32_t &mapped_addr)
 {
-	if (addr >= 0x0000 && addr <= 0x03FF)
+	if (addr <= 0x03FF)
 	{
 		mapped_addr = pCHRBank[0] + (addr & 0x03FF);
 		return true;
@@ -284,8 +284,8 @@ bool Mapper_004::ppuMapRead(uint16_t addr, uint32_t &mapped_addr)
 
 bool Mapper_004::ppuMapWrite(uint16_t addr, uint32_t &mapped_addr)
 {
-	
-	
+	(void)addr;
+	(void)mapped_addr;
 	return false;
 }
 

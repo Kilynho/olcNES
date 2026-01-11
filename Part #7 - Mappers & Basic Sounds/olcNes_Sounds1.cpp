@@ -51,7 +51,7 @@
 
 	Author
 	~~~~~~
-	David Barr, aka javidx9, ©OneLoneCoder 2019
+	David Barr, aka javidx9, ï¿½OneLoneCoder 2019
 */
 
 #include <iostream>
@@ -187,6 +187,7 @@ private:
 
 	static float SoundOut(int nChannel, float fGlobalTime, float fTimeStep)
 	{
+		(void)fGlobalTime; (void)fTimeStep;
 		if (nChannel == 0)
 		{
 			while (!pInstance->nes.clock()) {};
@@ -199,7 +200,7 @@ private:
 	bool OnUserCreate() override
 	{
 		// Load the cartridge
-		cart = std::make_shared<Cartridge>("../nestest.nes");
+		cart = std::make_shared<Cartridge>("roms/smb3.nes");
 		
 		if (!cart->ImageValid())
 			return false;

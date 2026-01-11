@@ -51,7 +51,7 @@
 
 	Author
 	~~~~~~
-	David Barr, aka javidx9, ©OneLoneCoder 2019
+	David Barr, aka javidx9, ï¿½OneLoneCoder 2019
 */
 
 #include "Mapper_002.h"
@@ -68,13 +68,14 @@ Mapper_002::~Mapper_002()
 
 bool Mapper_002::cpuMapRead(uint16_t addr, uint32_t &mapped_addr, uint8_t &data)
 {
+	(void)data;
 	if (addr >= 0x8000 && addr <= 0xBFFF)
 	{
 		mapped_addr = nPRGBankSelectLo * 0x4000 + (addr & 0x3FFF);
 		return true;
 	}
 
-	if (addr >= 0xC000 && addr <= 0xFFFF)
+	if (addr >= 0xC000)
 	{
 		mapped_addr = nPRGBankSelectHi * 0x4000 + (addr & 0x3FFF);
 		return true;
@@ -85,7 +86,8 @@ bool Mapper_002::cpuMapRead(uint16_t addr, uint32_t &mapped_addr, uint8_t &data)
 
 bool Mapper_002::cpuMapWrite(uint16_t addr, uint32_t &mapped_addr, uint8_t data)
 {
-	if (addr >= 0x8000 && addr <= 0xFFFF)
+	(void)mapped_addr;
+	if (addr >= 0x8000)
 	{		
 		nPRGBankSelectLo = data & 0x0F;
 	}

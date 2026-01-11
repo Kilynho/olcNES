@@ -51,7 +51,7 @@
 
 	Author
 	~~~~~~
-	David Barr, aka javidx9, ©OneLoneCoder 2019
+	David Barr, aka javidx9, ï¿½OneLoneCoder 2019
 */
 
 #include "olc2C02.h"
@@ -160,6 +160,7 @@ olc::Sprite & olc2C02::GetPatternTable(uint8_t i)
 
 uint8_t olc2C02::cpuRead(uint16_t addr, bool rdonly)
 {
+	(void)rdonly;
 	uint8_t data = 0x00;
 
 	switch (addr)
@@ -187,6 +188,7 @@ uint8_t olc2C02::cpuRead(uint16_t addr, bool rdonly)
 
 void olc2C02::cpuWrite(uint16_t addr, uint8_t data)
 {
+	(void)data;
 	switch (addr)
 	{
 	case 0x0000: // Control
@@ -210,6 +212,7 @@ void olc2C02::cpuWrite(uint16_t addr, uint8_t data)
 
 uint8_t olc2C02::ppuRead(uint16_t addr, bool rdonly)
 {
+	(void)rdonly;
 	uint8_t data = 0x00;
 	addr &= 0x3FFF;
 
